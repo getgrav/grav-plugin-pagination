@@ -1,3 +1,9 @@
+# v1.4.9
+## 11/30/2026
+
+1. [](#bugfix)
+    * Page links work again with Absolute URLs turned on. They were coming out as `https:/example.com/page:2`, which the browser sent to the wrong address [#64](https://github.com/getgrav/grav-plugin-pagination/issues/64)
+
 # v1.4.8
 ## 07/02/2026
 
