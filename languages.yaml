@@ -1,5 +1,8 @@
 en:
   PLUGIN_PAGINATION:
+    LABEL: 'Pagination'
+    PREV_PAGE: 'Previous page'
+    NEXT_PAGE: 'Next page'
     DELTA: 'Delta'
     DELTA_HELP: 'How many pages to show left and right of the current page'
     BUILTIN_CSS: 'Use built in CSS'
@@ -7,6 +10,9 @@ en:
 
 ru:
   PLUGIN_PAGINATION:
+    LABEL: 'Навигация по страницам'
+    PREV_PAGE: 'Предыдущая страница'
+    NEXT_PAGE: 'Следующая страница'
     DELTA: 'Дельта'
     DELTA_HELP: 'Сколько страниц показывать слева и справа от текущей страницы'
     BUILTIN_CSS: 'Использовать встроенный CSS'
@@ -14,6 +20,9 @@ ru:
 
 uk:
   PLUGIN_PAGINATION:
+    LABEL: 'Навігація сторінками'
+    PREV_PAGE: 'Попередня сторінка'
+    NEXT_PAGE: 'Наступна сторінка'
     DELTA: 'Дельта'
     DELTA_HELP: 'Скільки сторінок відображатиметься ліворуч і праворуч від поточної сторінки'
     BUILTIN_CSS: 'Використовувати вбудований CSS'
