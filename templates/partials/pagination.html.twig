@@ -3,32 +3,36 @@
 
 {% if pagination|length > 1 %}
 
+<nav class="pagination-nav" aria-label="{{ 'PLUGIN_PAGINATION.LABEL'|t|e }}">
 <ul class="pagination">
     {% if pagination.hasPrev %}
         {% set url =  (base_url ~ pagination.params ~ pagination.prevUrl)|regex_replace('~(?<!:)/{2,}~', '/') %}
-        <li><a rel="prev" href="{{ url }}">&laquo;</a></li>
+        <li><a rel="prev" href="{{ url }}" aria-label="{{ 'PLUGIN_PAGINATION.PREV_PAGE'|t|e }}">&laquo;</a></li>
     {% else %}
-        <li><span>&laquo;</span></li>
+        <li aria-hidden="true"><span>&laquo;</span></li>
     {% endif %}
 
     {% for paginate in pagination %}
 
+        {#- The first and last page are always links; a border item next to them is a link too, since an ellipsis there would hide a single page -#}
+        {% set edge = loop.first or loop.last or (paginate.isDeltaBorder and (loop.index == 2 or loop.revindex == 2)) %}
         {% if paginate.isCurrent %}
-            <li><span class="active">{{ paginate.number }}</span></li>
-        {% elseif paginate.isInDelta %}
+            <li><span class="active" aria-current="page">{{ paginate.number }}</span></li>
+        {% elseif paginate.isInDelta or edge %}
             {% set url = (base_url ~ pagination.params ~ paginate.url)|regex_replace('~(?<!:)/{2,}~', '/') %}
             <li><a href="{{ url }}">{{ paginate.number }}</a></li>
         {% elseif paginate.isDeltaBorder %}
-            <li class="gap"><span>&hellip;</span></li>
+            <li class="gap" aria-hidden="true"><span>&hellip;</span></li>
         {% endif %}
 
     {% endfor %}
     {% if pagination.hasNext %}
         {% set url = (base_url ~ pagination.params ~ pagination.nextUrl)|regex_replace('~(?<!:)/{2,}~', '/') %}
-        <li><a rel="next" href="{{ url }}">&raquo;</a></li>
+        <li><a rel="next" href="{{ url }}" aria-label="{{ 'PLUGIN_PAGINATION.NEXT_PAGE'|t|e }}">&raquo;</a></li>
     {% else %}
-        <li><span>&raquo;</span></li>
+        <li aria-hidden="true"><span>&raquo;</span></li>
     {% endif %}
 </ul>
+</nav>
 
 {% endif %}
